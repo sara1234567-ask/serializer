@@ -1,13 +1,25 @@
 from os.path import splitext
-
 from django.core import validators
 from django.core.exceptions import ValidationError
 from django.db import models
 from datetime import datetime
 from os.path import splitext
+from django.shortcuts import render, redirect
+from .forms import DocumentForm
+    class Document(models.Model):
+        file = models.FileField(upload_to='documents/')
+        uploaded_at = models.DateTimeField(auto_now_add=True)
 
+        def __str__(self):
+            return self.file.name
+
+    def __str__(self):
+        return self.file.name
 def get_timestamp_path(instance, filename):
     return f'{datetime.now().timestamp()}{splitext(filename)[1]}'
+
+
+
 
 
 def get_min_length():

@@ -1,6 +1,35 @@
 from django import forms
 from django.contrib.auth.models import User
 from .models import Bb, Rubric
+from django import forms
+from .models import Document
+
+
+
+class DocumentForm(forms.ModelForm):
+    class Meta:
+        model = Document
+        fields = ('file',)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 class BbForm(forms.ModelForm):

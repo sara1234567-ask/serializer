@@ -6,6 +6,23 @@ from bboard.views import (index, by_rubric, BbCreateView,
                           add, add_and_save,
                           BbRubricBbsView, BbDetailView, BbEditView, BbDeleteView)
 
+from django.conf import settings
+from django.conf.urls.static import static
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('upload/', views.upload_file, name='upload_file'),
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
+
+
+
+
 app_name = 'bboard'
 
 urlpatterns = [

@@ -148,3 +148,8 @@ LOGOUT_REDIRECT_URL ="/"
 
 
 CORS_ALLOWED_ALL_ORIGINS = True
+
+
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
