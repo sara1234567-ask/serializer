@@ -1,6 +1,13 @@
+from os.path import splitext
+
 from django.core import validators
 from django.core.exceptions import ValidationError
 from django.db import models
+from datetime import datetime
+from os.path import splitext
+
+def get_timestamp_path(instance, filename):
+    return f'{datetime.now().timestamp()}{splitext(filename)[1]}'
 
 
 def get_min_length():
@@ -117,6 +124,25 @@ class Bb(models.Model):
         on_delete=models.PROTECT,
         verbose_name='Рубрика',
     )
+
+
+    #archive = models.FileField(upload_to='archives/%Y/%m/%d/')
+    #archive = models.FileField(upload_to='get_timestamp_path')
+
+class Img(models.Model):
+    Img = models.ImageField(
+        verbose_name='Изображение',
+        upload_to=get_timestamp_path,
+    )
+
+desc = models.TextField(verbose_name='Описание')
+
+class Meta:
+    verbose_name = 'Изображение'
+    verbose_name_plural = 'Изображение'
+
+
+
 
     def __str__(self):
         return f'Объявление: {self.title}'

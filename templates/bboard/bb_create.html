@@ -1,0 +1,30 @@
+{% extends 'layout/basic.html' %}
+
+{% block title %}Добавление объявления{% endblock %}
+
+{% block content %}
+
+    <h1>Добавление объявления</h1>
+
+    {% if form.is_multipart %}
+           <form method= "POST" enctype="multipart/form-data">
+    {% endif %}
+           <form method="post">
+   {% endif %}
+
+        {% csrf_token %}
+        {{ form.as_p }}
+               {% if form.non_field_errors %}
+               <ul>
+                   {% for error in form.non_firld_errors %}
+                      <li><em>{{ error|escape }}</em></li>
+                   {% endif %}
+               </ul>
+                 {% endif %}
+             {% endif %}
+               <p>{{field.label_tag}}<br>{{field}}<br>{{field.help_text}}</p>
+             {% endif %}
+        <button type="submit">Добавить</button>
+    </form>
+
+{% endblock %}

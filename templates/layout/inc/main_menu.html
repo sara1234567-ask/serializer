@@ -1,0 +1,33 @@
+<nav>
+    <a href="{% url 'bboard:index' %}">Главная</a>
+
+    {% 'bboard.add_bb' in perms %}
+    <a href="{% url 'bboard:add' %}">Добавить</a>
+    {% endif %}
+
+
+
+    {% for rubric in rubrics %}
+    {% if user.is_authenticated %}
+    <a href="#">выйти</a>
+    {% else %}
+    <a href="{% url 'login' %}">войти</a>
+    {% endif %}
+    {% for rubric in rubrics %}
+    {% comment 'доделать до завтра' %}
+    <p>Здесь будет список объявлений</p>
+
+
+    <form action = "{"
+
+        {% comment 'Доделать до завтра!' %}
+            <p>Здесь будет список объявлений</p>
+        {% endcomment %}
+
+        {% url 'bboard:by_rubric' rubric_id=rubric.pk as rubric_url %}
+
+        <a href="{{ rubric_url }}">
+            {{ rubric.name }}</a>
+    {% endfor %}
+
+</nav>
