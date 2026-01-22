@@ -1,16 +1,10 @@
 from django import forms
-from django.contrib.auth.models import User
-from .models import Bb, Rubric
-from django import forms
-from .models import Document
+from .models import Task
 
-
-
-class DocumentForm(forms.ModelForm):
+class TaskForm(forms.ModelForm):
     class Meta:
-        model = Document
-        fields = ('file',)
-
+        model = Task
+        fields = ['title', 'description', 'completed']
 
 
 

@@ -1,14 +1,19 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Upload File</title>
+    <title>{% block title %}Лист задач{% endblock %}</title>
 </head>
 <body>
-    <h1>Upload .xlsx or .pdf file</h1>
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Upload</button>
-    </form>
+    <header>
+        <h1>Лист задач</h1>
+        <nav>
+            <a href="{% url 'index' %}">Главная</a> |
+            <a href="{% url 'task_list' %}">Задачи</a> |
+            <a href="{% url 'task_create' %}">Добавить задачу</a>
+        </nav>
+    </header>
+    <hr>
+    {% block content %}{% endblock %}
 </body>
 </html>
+

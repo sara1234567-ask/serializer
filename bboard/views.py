@@ -1,45 +1,36 @@
-from django.contrib.auth.models import User, Group, Permission
-from django.contrib.auth import authenticate, login, logout
-from django.shortcuts import render, redirect
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import Task
+from .forms import TaskForm
 
-def setup_user(request):
-    group, created = Group.objects.get_or_create(name='SuperUsersGroup')
-    all_permissions = Permission.objects.all()
-    group.permissions.set(all_permissions)
-    group.save()
+def index(request):
+    return render(request, 'index.html')
 
-    username = 'testuser'
-    password = '12345'
-    user, created = User.objects.get_or_create(username=username)
-    if created:
-        user.set_password(password)
-        user.save()
+def task_list(request):
+    tasks = Task.objects.all()
+    return render(request, 'task_list.html', {'tasks': tasks})
 
-    user.groups.add(group)
-    user.save()
+def task_detail(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+    return render(request, 'task_detail.html', {'task': task})
 
-    user_auth = authenticate(username=username, password=password)
-    if user_auth is not None:
-        login(request, user_auth)
-        print(f"Пользователь {username} вошел в систему.")
-        print("Права пользователя:")
-        for perm in user_auth.get_all_permissions():
-            print(f" - {perm}")
+def task_create(request):
+    if request.method == 'POST':
+        form = TaskForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('task_list')
     else:
-        print("Неверный логин или пароль.")
+        form = TaskForm()
+    return render(request, 'task_form.html', {'form': form})
 
-
-    logout(request)
-    print(f"Пользователь {username} вышел из системы.")
-
-    return render(request, 'basic.html', {'username': username})
-
-
-
-
-
-
-
-
-
+def task_edit(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+    if request.method == 'POST':
+        form = TaskForm(request.POST, instance=task)
+        if form.is_valid():
+            form.save()
+            return redirect('task_list')
+    else:
+        form = TaskForm(instance=task)
+    return render(request, 'task_form.html', {'form': form})
 
